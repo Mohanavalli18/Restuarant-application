@@ -1,0 +1,90 @@
+import java.util.Scanner;
+class  swiggy
+{
+	public static void main(String[] args) throws Exception
+	{
+      Scanner sc = new Scanner(System.in);
+	  System.out.println("\t\t\t WELCOME TO SWIGGY APP :)");
+	  System.out.println("\t\t------------------------------");
+	  System.out.println("1.Anjapar restaurant \n2.A2B Hotel \n3.pandiyas Hotel");
+	  System.out.println("--choose any one hotel--");
+	  int option = sc.nextInt();
+	  int bill=0;
+	  switch(option)
+		{
+		  case 1:
+			  System.out.println("\t\tWelcome to anjapar restaurant");
+		      Thread.sleep(1000);
+		      System.out.println("Menu card--");
+			  System.out.println("1.chicken briyani 200 rs \n2. mutton briyani 300 rs \n3.chicken rice 150 rs");
+			  System.out.println("choose one item");
+			  int item = sc.nextInt();
+			  System.out.println("Enter quantity you want");
+			  int quantity=sc.nextInt();
+			  if(item == 1)
+			 {
+				 System.out.println("ordering for chicken briyani");
+				 System.out.println("-----payment for your order------");
+				 bill = 200 * quantity;
+				
+
+			 }
+
+			 else if(item ==2) 
+			 {
+                 System.out.println("ordering for mutton briyani");
+				 System.out.println("-----payment for your order------");
+				 bill = 300 * quantity;
+			 }
+
+             else if(item ==2) 
+			 {
+                 System.out.println("ordering for chicken rice");
+				 System.out.println("-----payment for your order------");
+				 bill = 150 * quantity;
+			 }
+
+			 else
+				 {
+					System.out.println("item not match");
+				 }
+            System.out.println("the bill you pay for : "+bill);
+			System.out.println("if you want to pay bill type y or n");
+			char ch = sc.next().charAt(0);
+			if(ch == 'y' || ch =='Y')
+			{
+				 System.out.println("Enter the amount");
+				 int amount = sc.nextInt();
+				 if(amount==bill)
+				{
+					  System.out.println("order is placed");
+				
+
+				System.out.println("----------if order placed check otp----------");
+				int generatedotp =(int) (Math.random()*9000)+1000;
+				 System.out.println(generatedotp);
+				int userotp=sc.nextInt();
+				if(generatedotp==userotp)
+					{
+					    System.out.println("otp verified");
+					}
+                else
+					{
+					 System.out.println("enter correct otp");
+					}
+
+				}
+				else
+				{
+					 System.out.println( "order cancelled");
+				}
+			}
+			else
+			{
+				 System.out.println("payment failed");
+			}
+
+		}
+	  
+	}
+}
